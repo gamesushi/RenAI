@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>月落洼 · 立绘工坊</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f1e8;
+      color: #203d38;
+      font:
+        15px/1.65 system-ui,
+        'Microsoft Yahei',
+        sans-serif;
+    }
+    header {
+      background: #123c36;
+      color: #fff5dd;
+    }
+    header > div,
+    main {
+      margin: auto;
+      width: min(1370px, 95%);
+    }
+    header > div,
+    .line,
+    nav,
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    header > div,
+    .line {
+      justify-content: space-between;
+    }
+    header > div {
+      padding: 16px 0;
+    }
+    header small {
+      color: #e1ce9c;
+    }
+    h1,
+    h2,
+    h3 {
+      font-family: STSong, SimSun, serif;
+      margin: 0;
+    }
+    h1 {
+      letter-spacing: 0.1em;
+      font-size: 24px;
+    }
+    h2 {
+      font-size: 22px;
+    }
+    h3 {
+      font-size: 18px;
+    }
+    .seal {
+      color: #fff;
+      background: #a4422e;
+      display: inline-block;
+      transform: rotate(-5deg);
+      padding: 0 6px;
+      margin-right: 10px;
+      font-size: 20px;
+      border: 1px solid #e6b69a;
+    }
+    nav {
+      padding: 18px 0;
+    }
+    button,
+    .file {
+      font: inherit;
+      font-size: 14px;
+      padding: 8px 13px;
+      color: #1a453e;
+      background: #fcfbf6;
+      border: 1px solid #cac7b7;
+      border-radius: 4px;
+      cursor: pointer;
+      line-height: 1.5;
+    }
+    button:hover,
+    .file:hover {
+      border-color: #39766a;
+      background: #e4eee7;
+    }
+    button.active,
+    .primary {
+      color: white;
+      background: #185247;
+      border-color: #185247;
+    }
+    .primary:hover {
+      background: #296c60;
+    }
+    .red {
+      background: #9b402c;
+      color: white;
+      border-color: #9b402c;
+    }
+    .red:hover {
+      background: #873720;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.42;
+    }
+    nav button {
+      border-radius: 24px;
+      padding: 7px 22px;
+    }
+    main {
+      padding-bottom: 30px;
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    section {
+      background: #fffef9;
+      padding: 20px;
+      border: 1px solid #d6d2c4;
+      border-radius: 6px;
+      min-width: 0;
+    }
+    small,
+    .desc {
+      color: #6c7169;
+      font-size: 13px;
+    }
+    .line small {
+      letter-spacing: 0.05em;
+    }
+    label:not(.file) {
+      display: block;
+      margin: 13px 0 3px;
+      font-weight: 550;
+    }
+    input,
+    textarea,
+    select {
+      display: block;
+      width: 100%;
+      background: #fbfaf6;
+      border: 1px solid #c8c8b8;
+      border-radius: 4px;
+      padding: 8px 9px;
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #243a37;
+    }
+    textarea {
+      resize: vertical;
+    }
+    input:focus,
+    textarea:focus,
+    button:focus-visible {
+      outline: 2px solid #558e81;
+      outline-offset: 1px;
+    }
+    input[type='file'] {
+      display: none;
+    }
+    .ref {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 16px 0;
+    }
+    .ref img {
+      width: 92px;
+      height: 116px;
+      object-fit: contain;
+      background: #eae8db;
+    }
+    .ref p {
+      margin: 8px 0 0;
+      overflow-wrap: anywhere;
+    }
+    p {
+      margin: 9px 0;
+    }
+    details {
+      margin-top: 14px;
+    }
+    summary {
+      cursor: pointer;
+      color: #98422f;
+    }
+    .stage {
+      margin: 14px 0 10px;
+      height: clamp(295px, 39vh, 486px);
+      position: relative;
+      background: radial-gradient(ellipse at 35% 25%, #e3d7ab, #8d9d82 67%, #3e6456);
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .stage:after {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid #fff6d669;
+      pointer-events: none;
+    }
+    .stage img {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 94%;
+      height: 96%;
+      object-fit: contain;
+      object-position: bottom;
+    }
+    .stage b {
+      position: absolute;
+      left: 8%;
+      top: 9%;
+      writing-mode: vertical-rl;
+      letter-spacing: 0.22em;
+      font:
+        600 26px STSong,
+        SimSun,
+        serif;
+    }
+    .stage span {
+      position: absolute;
+      bottom: 6%;
+      left: 7%;
+      background: #123c36df;
+      color: #fff1d7;
+      padding: 3px 9px;
+      font-size: 13px;
+    }
+    .stage.check {
+      background: repeating-conic-gradient(#dbdfd5 0 25%, #f9faf6 0 50%) 50% / 20px 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .grid button {
+      padding: 5px 0;
+      font-size: 12px;
+    }
+    .grid img {
+      height: 82px;
+      max-width: 95%;
+      display: block;
+      margin: auto;
+    }
+    .tools {
+      margin-top: 12px;
+    }
+    .tools > * {
+      flex-grow: 1;
+      text-align: center;
+    }
+    .note {
+      padding: 9px 12px;
+      font-size: 13px;
+      background: #f6efda;
+      color: #704630;
+      margin-top: 12px;
+      border-left: 3px solid #a35336;
+    }
+    .node {
+      padding: 11px 0;
+      border-bottom: 1px solid #dddacf;
+      display: grid;
+      grid-template-columns: 1fr 116px;
+      align-items: center;
+      gap: 8px;
+    }
+    .node button {
+      padding: 0;
+      text-align: left;
+      background: none;
+      border: 0;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    .node select {
+      font-size: 13px;
+      padding: 6px 3px;
+    }
+    #nodes {
+      max-height: 340px;
+      overflow: auto;
+    }
+    #status {
+      position: relative;
+      bottom: 0;
+      background: #143e39;
+      color: white;
+      padding: 10px 18px;
+      margin-top: 14px;
+      overflow-wrap: anywhere;
+      z-index: 2;
+    }
+    #prompt {
+      font-size: 13px;
+    }
+    #new {
+      margin-left: auto;
+    }
+    #reference:not([src]),
+    #hero:not([src]) {
+      visibility: hidden;
+    }
+    button[disabled] {
+      pointer-events: none;
+    }
+    #dirty {
+      color: #963824;
+    }
+    a {
+      color: inherit;
+    }
+    #service {
+      font-size: 12px;
+    }
+    .ref > div {
+      min-width: 0;
+    }
+    #frameTitle {
+      font-size: 12px;
+    }
+    #artStatus {
+      min-height: 22px;
+    }
+    #jobtitle {
+      color: #984230;
+    }
+    @media (max-width: 1050px) {
+      .cols {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cols > section:last-child {
+        grid-column: 1/-1;
+      }
+      .stage {
+        height: 370px;
+      }
+    }
+    @media (max-width: 690px) {
+      .cols {
+        display: flex;
+        flex-direction: column;
+      }
+      .cols > section {
+        width: 100%;
+        padding: 16px;
+      }
+      .stage {
+        height: 325px;
+      }
+      nav button {
+        padding: 6px 12px;
+      }
+      #new {
+        margin-left: 0;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .grid img {
+        height: 70px;
+      }
+      #status {
+        font-size: 13px;
+      }
+    }
+    #status.flash {
+      position: fixed;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(90vw, 780px);
+      pointer-events: none;
+      box-shadow: 0 3px 20px #173e382b;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .partsRow {
+      display: grid;
+      grid-template-columns: 43px repeat(3, 1fr);
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0;
+    }
+    .partsRow button {
+      padding: 5px;
+    }
+    .partsRow b {
+      font-size: 14px;
+    }
+    #isolate {
+      width: 130px;
+    }
+    #composer {
+      padding: 10px 0;
+      border-top: 1px solid #d3cbb6;
+    }
+    #align {
+      margin: 6px 0;
+    }
+    .node.bound {
+      background: #f1ecdb;
+    }
+    .node.activeNode {
+      box-shadow: inset 3px 0 #a1432a;
+      padding-left: 10px;
+    }
+    .node button {
+      font-size: 13px;
+    }
+    #bindTarget {
+      overflow-wrap: anywhere;
+    }
+    #calibration {
+      max-width: 95vw;
+      color: #204438;
+      background: #fffcf4;
+      border: 1px solid #a6afa5;
+    }
+    #calibration::backdrop {
+      background: #0a2a29bb;
+    }
+    #calBlock {
+      position: relative;
+      width: min(85vw, 54vh, 440px);
+      aspect-ratio: 448/648;
+      background: #d2d4bf;
+      margin: auto;
+      cursor: crosshair;
+    }
+    #calImage {
+      width: 100%;
+      display: block;
+    }
+    #points {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+    #points i {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #bc331a;
+      border: 1px solid white;
+      transform: translate(-50%, -50%);
+    }
+    #maskedArt {
+      width: auto;
+      display: inline;
+    }
+    #frameTitle {
+      max-width: 80%;
+      overflow-wrap: anywhere;
+    }
+    #composer .tools button {
+      font-size: 13px;
+      padding: 7px;
+    }
+    .stage {
+      height: clamp(270px, 35vh, 410px);
+    }
+    .grid img {
+      height: 58px;
+    }
+    .stage #composite img {
+      pointer-events: none;
+    }
+    .stage.zoom #composite img {
+      height: 205%;
+      top: -18%;
+      width: 100%;
+      right: 0;
+      object-position: top;
+    }
+    .stage.zoom #hero {
+      height: 205%;
+      top: -18%;
+      object-position: top;
+    }
+    .stage.zoom {
+      cursor: zoom-out;
+    }
+    .stage {
+      cursor: zoom-in;
+    }
+    #hero {
+      z-index: 0;
+    }
+  </style>
+  <header>
+    <div>
+      <h1><span class="seal">绘</span>立绘工坊</h1>
+      <small>月落洼　／　制作视图 · 含剧情信息</small>
+    </div>
+  </header>
+  <main>
+    <nav id="roles"></nav>
+    <div class="cols">
+      <section>
+        <div class="line">
+          <h2>人物底稿</h2>
+          <small>壹 · 设定</small>
+        </div>
+        <div class="ref">
+          <img id="reference" alt="参考图" />
+          <div>
+            <label class="file"
+              >上传剪影或人物图<input
+                id="picture"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+            /></label>
+            <p id="refname" class="desc"></p>
+            <small>PNG、JPG、WebP，限 12 MB</small>
+          </div>
+        </div>
+        <label for="name">人物姓名</label><input id="name" maxlength="32" />
+        <div class="line" style="margin-top: 12px">
+          <label for="bio">人物设定</label
+          ><label class="file">导入设定<input id="biofile" type="file" accept=".txt,.md" /></label>
+        </div>
+        <textarea id="bio" rows="4" maxlength="1400"></textarea> <label for="style">计划画风</label
+        ><textarea id="style" rows="3" maxlength="800"></textarea>
+        <small>五官、颜色和配饰是美术方案，可在此修订。</small>
+        <label for="a">常服</label><input id="a" maxlength="180" /> <label for="b">换装</label
+        ><input id="b" maxlength="180" /> <label for="trigger">换装提示词</label
+        ><input id="trigger" placeholder="围裙 | 做饭 | 灶台" maxlength="250" />
+        <div class="tools">
+          <button id="reset">恢复底稿</button><button id="task">导出绘制任务</button>
+        </div>
+        <div class="tools">
+          <button id="saveDraft">另存本地草稿</button
+          ><label class="file">打开草稿<input id="openDraft" type="file" accept=".json" /></label>
+        </div>
+        <details>
+          <summary>查看绘图提示词</summary>
+          <textarea readonly rows="9" id="prompt"></textarea><button id="copy">复制提示词</button>
+        </details>
+      </section>
+      <section>
+        <div class="line">
+          <h2>分层立绘</h2>
+          <button id="bg">检查透明背景</button>
+        </div>
+        <div class="stage" id="stage" title="点击放大五官" onclick="this.classList.toggle('zoom')">
+          <div id="composite"></div>
+          <img id="hero" alt="当前立绘" /><b id="who"></b><span id="frameTitle"></span>
+        </div>
+        <div class="line" id="artStatus">
+          <small id="dirty"></small><small>448 × 648 · WebP</small>
+        </div>
+        <div id="composer">
+          <div class="line">
+            <h3>自由组合</h3>
+            <select id="isolate" aria-label="查看单个图层"></select>
+          </div>
+          <label class="file" id="replaceLabel" hidden
+            >替换当前单层 · 448 × 648<input
+              type="file"
+              id="replacePart"
+              accept="image/png,image/webp"
+          /></label>
+          <div id="controls"></div>
+          <div class="tools">
+            <button id="oneLayer">存单层</button><button id="archive">图层 ZIP</button
+            ><button id="applyMix" class="primary">应用到节点</button>
+          </div>
+          <small id="bindTarget"></small>
+        </div>
+        <button id="align">校准新图的五官位置</button>
+        <dialog id="calibration">
+          <h3>五点对齐</h3>
+          <p id="instruction"></p>
+          <div id="calBlock">
+            <img id="calImage" alt="点选标志位置" />
+            <div id="points"></div>
+          </div>
+          <label><input type="checkbox" id="maskedArt" />换装有白口罩，单独分层</label>
+          <div class="tools">
+            <button id="cancelCut">取消</button><button id="undoPoint">退一点</button
+            ><button id="confirmCut" class="primary">建立图层</button>
+          </div>
+        </dialog>
+        <div class="grid" id="grid"></div>
+        <div class="tools">
+          <label class="file"
+            >导入 3 × 2 透明图集<input
+              id="sheet"
+              type="file"
+              accept="image/png,image/webp" /></label
+          ><button id="generate" class="red">生成六格立绘</button>
+        </div>
+        <p id="service" class="desc">离线模式可导出绘制任务，再导入透明图集。</p>
+      </section>
+      <section>
+        <div class="line">
+          <h2>剧情调度</h2>
+          <label class="file"
+            >导入文本<input type="file" id="scriptfile" accept=".txt,.md"
+          /></label>
+        </div>
+        <p class="desc">
+          每行一段，可用「节点名｜剧情」标记。点一行选中角色动作，在中栏改五官。下拉菜单可切回整套预设。
+        </p>
+        <textarea id="plot" rows="6" maxlength="18000" aria-label="人物剧情"></textarea>
+        <div class="line" style="margin-top: 13px">
+          <b id="summary"></b><button id="auto">重新匹配</button>
+        </div>
+        <div id="nodes"></div>
+        <div class="tools">
+          <button id="single">存当前 PNG</button
+          ><button id="pack" class="primary">导出角色包</button>
+        </div>
+        <p class="desc">
+          选中节点后可分别调整五官和衣装，点「应用到节点」后导出。未校准的新图仍可导出整帧包。原始剪影与剧情正文留在工作台。五位预设角色可在游戏设置中试用。
+        </p>
+        <div class="note">
+          先核对身份、发型和衣着，再确认换装没有提前揭晓剧情。游戏仅在已绑定的场景和已听到的口供中使用差分。
+        </div>
+      </section>
+    </div>
+    <div id="status" role="status"></div>
+  </main>
+  <script>
+    /*BUNDLE*/
+  </script>
+</html>

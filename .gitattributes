@@ -1,0 +1,5 @@
+*.cmd text eol=crlf
+*.pdf binary
+*.png binary
+*.zip binary
+/review/Yueluowa.html binary

@@ -1,0 +1,22 @@
+{
+  "name": "renai-yueluowa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RenAI — 月落洼单人调查游戏、分层立绘工坊和 Ren'Py 竖屏模板",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "node studio/build.mjs && node preview.mjs",
+    "preview": "node preview.mjs --serve",
+    "studio": "node studio/server.mjs",
+    "test": "npm run build && node test.mjs && node studio/test.mjs",
+    "build:portraits": "node studio/build.mjs && node studio/export-renpy.mjs",
+    "build:vertical": "npm run build:portraits && node vertical/build.mjs",
+    "check:vertical": "npm run build:portraits && node vertical/check.mjs",
+    "package:review": "npm test && npm run check:vertical && node scripts/review.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}
