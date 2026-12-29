@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const target = resolve(root, 'renpy-export/game')
-const sdk = process.env.RENPY_SDK || resolve(root, '../../../../renpy')
+const sdk = process.env.RENPY_SDK || resolve(root, '../../renpy')
 const font = resolve(sdk, 'sdk-fonts/SourceHanSansLite.ttf')
 const manifest = JSON.parse(readFileSync(resolve(root, 'manifest.json'), 'utf8'))
 const slots = ['outfit', 'base', 'brow', 'eyes', 'nose', 'mouth', 'mask']

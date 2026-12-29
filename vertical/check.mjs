@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const cwd = fileURLToPath(new URL('.', import.meta.url))
-const sdk = process.env.RENPY_SDK || resolve(cwd, '../../../../renpy')
+const sdk = process.env.RENPY_SDK || resolve(cwd, '../../renpy')
 function sdkRun(dir, command) {
   const result = spawnSync(
     resolve(sdk, 'lib/py3-windows-x86_64/python.exe'),

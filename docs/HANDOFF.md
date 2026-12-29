@@ -2,7 +2,7 @@
 
 ## 给下一位 AI 的启动提示词
 
-> 接手 https://github.com/gamesushi/RenAI 项目，完整阅读根目录的 AGENTS.md、开发计划书、docs/PROGRESS.md 和 docs/HANDOFF.md，核对现有实现及测试结果，从上次未完成的任务继续自主开发，直至完整版本交付。每个阶段必须提供可实际运行的《月落洼》游戏供我审核。
+> 接手 https://github.com/gamesushi/RenAI 项目，完整阅读根目录的 AGENTS.md、开发计划书、docs/PROGRESS.md 和 docs/HANDOFF.md，核对现有实现及测试结果，从上次未完成的任务继续自主开发，直至完整版本交付。每个阶段必须提供可实际运行的《月落洼》游戏供我审核。每次阶段性工作结束后，将本阶段项目变更推送到 https://github.com/gamesushi/RenAI 的 `main` 分支，核对远端提交并返回提交链接。
 
 ## 从哪里开始
 

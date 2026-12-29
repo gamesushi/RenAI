@@ -1,6 +1,6 @@
 @echo off
 setlocal
-if not defined RENPY_SDK set "RENPY_SDK=%~dp0..\..\..\..\renpy"
+if not defined RENPY_SDK set "RENPY_SDK=%~dp0..\..\renpy"
 if not exist "%RENPY_SDK%\renpy.exe" (
   echo Please set RENPY_SDK to the Ren'Py SDK directory.
   pause

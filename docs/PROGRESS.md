@@ -1,6 +1,6 @@
 # RenAI 开发进度
 
-当前可运行基线为 [b5439a0](https://github.com/gamesushi/RenAI/commit/b5439a0d26213cd1881335f0519bf2c9137e8870)。本轮更新仅涉及交接文档。接手前请对照仓库最新提交和 [开发总指令](../AGENTS.md) 复核。
+当前可运行基线为 [b5439a0](https://github.com/gamesushi/RenAI/commit/b5439a0d26213cd1881335f0519bf2c9137e8870)。上次交接记录见 [bff08a4](https://github.com/gamesushi/RenAI/commit/bff08a4b47ddd65031c4d469fd49247667b89780)。项目已迁至独立的 `RenAI` 目录，构建脚本和启动器现在默认查找同级的 `renpy` 目录。接手前请对照仓库最新提交和 [开发总指令](../AGENTS.md) 复核。
 
 ## 已完成并可试玩
 
@@ -12,12 +12,12 @@
 
 ## 上次验证记录
 
-以下为基线提交的测试结果，本次文档更新未重跑游戏回归。
+目录迁移后已在独立的 `RenAI` 目录执行 `npm ci`、`node test.mjs`、`node studio/test.mjs` 和 `node vertical/check.mjs`。测试时未设置 `RENPY_SDK`，确认同级 SDK 可直接使用。
 
 - Chrome 视口宽度 390 和 1366 像素的网页全案回归通过。
 - 立绘图层、草稿、角色包往返和本机模拟绘图接口测试通过。实际付费服务未验证。
 - Ren’Py 8.5.2 桌面 SDK 的两个工程通过 lint，4 个测试用例、22 项断言通过。
-- 两个审核包均已从公开链接下载并核对过 [SHA-256 校验值](../review/SHA256SUMS)。
+- 两个审核包已在上次交接时从公开链接下载，本次迁移后再次核对了 [SHA-256 校验值](../review/SHA256SUMS)。
 
 ## 下一步
 

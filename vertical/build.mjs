@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const path = (...xs) => resolve(root, ...xs)
-const sdk = process.env.RENPY_SDK || path('../../../../renpy')
+const sdk = process.env.RENPY_SDK || path('../../renpy')
 const test = process.argv.includes('--test')
 const sample = process.argv.includes('--template')
 const target = path('out', (sample ? 'starter' : 'yueluowa') + (test ? '-test' : ''), 'game')
